@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 운영자(김영수) 계정만 true
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'nEX1zpFMWkfMwB7Y4Z7ER0Uexje2';
+    }
+
+    // 안내게시판: 사람마다 문서 1개 (memos/내ID)
+    match /memos/{uid} {
+      allow read: if true;                                   // 누구나 볼 수 있음
+
+      allow create, update: if request.auth != null
+        && (request.auth.uid == uid || isAdmin())            // 자기 문서만, 운영자는 전부
+        && request.resource.data.keys().hasOnly(['items'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 30;         // 한 사람당 최대 30개
+
+      allow delete: if request.auth != null && (request.auth.uid == uid || isAdmin());
+    }
+
+    // 그 밖의 모든 곳은 막음
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
