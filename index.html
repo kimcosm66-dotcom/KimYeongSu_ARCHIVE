@@ -330,7 +330,7 @@ body.touch #pad{display:block;}
 <div id="modal"><div id="sheet" class="box"></div></div>
 
 <div id="title">
-  <img id="logo" alt="FUN" src="media/m001_45fada.webp">
+  <img id="logo" alt="FUN" src="m001_45fada.webp">
   <canvas id="tcv"></canvas>
   <div class="sub">김영수가 했던 재밌는 프로젝트들</div>
   <div class="start">화면을 눌러 시작 · PRESS START</div>
@@ -361,30 +361,30 @@ const BOARD_ITEMS = [
    - 영상은 'data:video/mp4;base64,...' 또는 .mp4 경로 (소리 없이 반복 재생)
    - 세로 사진이면 tall: true, 제목 줄(PROJECT …)을 빼려면 noLabel: true */
 const ARCHIVE = {
-  hallasan: { no: '머리닿는 집', type: '제주', title: '한라산 원정대', date: '2025년 3월', tall: true, noInsta: true, postLabel: '인스타그램', images: ['media/m002_7478e0.jpg', 'media/m003_5d64c6.jpg', 'media/m004_087dc8.jpg', 'media/m005_abb787.jpg', 'media/m006_bf7896.jpg', 'media/m007_550a6d.jpg', 'media/m008_76b160.jpg', 'media/m009_f933e5.jpg', 'media/m010_cf3708.jpg'], post: 'https://www.instagram.com/p/DUsj_DADz2x/?utm_source=ig_web_copy_link&dlrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==',
+  hallasan: { no: '머리닿는 집', type: '제주', title: '한라산 원정대', date: '2025년 3월', tall: true, noInsta: true, postLabel: '인스타그램', images: ['m002_7478e0.jpg', 'm003_5d64c6.jpg', 'm004_087dc8.jpg', 'm005_abb787.jpg', 'm006_bf7896.jpg', 'm007_550a6d.jpg', 'm008_76b160.jpg', 'm009_f933e5.jpg', 'm010_cf3708.jpg'], post: 'https://www.instagram.com/p/DUsj_DADz2x/?utm_source=ig_web_copy_link&dlrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==',
               desc: '처음보는 사람들과 함께 눈덮인 한라산을 오른 기록' },
-  camp:     { no: '숨쉼섬', type: '제주', title: '대나무숲 바베큐', date: '2025년 여름내내', tall: true, images: ['media/m011_592f3c.jpg','media/m012_51076b.jpg','media/m013_b56659.jpg','media/m014_1af9e0.jpg','media/m015_52077f.mp4'], post: '', noInsta: true,
+  camp:     { no: '숨쉼섬', type: '제주', title: '대나무숲 바베큐', date: '2025년 여름내내', tall: true, images: ['m011_592f3c.jpg','m012_51076b.jpg','m013_b56659.jpg','m014_1af9e0.jpg','m015_52077f.mp4'], post: '', noInsta: true,
               desc: '아무도 없는 경주마 목장 대나무 숲에서 바베큐와 캠프파이어.' },
   goods:    { no: '숨쉼섬', type: '서울', title: '클로징 파티', date: '2025년 11월 8일', images: [], post: '',
               desc: '환상의 여름을 보냈던 숨쉼섬의 마지막을 장식한 클로징 파티\n직접 만든 굿즈 아직도 다 안팔림.\n구매문의 DM 주세요...' },
-  conch:    { no: '구두미 포구', type: '제주', title: '뿔소라', date: '', tall: true, images: ['media/m016_421a96.jpg','media/m017_32742b.jpg','media/m018_2a16ac.jpg','media/m019_e3ff66.jpg'], post: '', noInsta: true, noLabel: true,
+  conch:    { no: '구두미 포구', type: '제주', title: '뿔소라', date: '', tall: true, images: ['m016_421a96.jpg','m017_32742b.jpg','m018_2a16ac.jpg','m019_e3ff66.jpg'], post: '', noInsta: true, noLabel: true,
               desc: '9월이 시작되면 김영수는 틈만 나면 바다에 잠수한다. 뿔소라의 금어기가 풀렸기 때문이다.\n그는 제주 북쪽의 바다에서 몇십만원 어치의 뿔소라를 1시간만에 잡았던 적이 있는데, 67마리까지 세다가 포기했다. (전부 풀어줬다)\n그는 잡은 뿔소라의 뚜껑으로 마그넷을 만들곤 한다.' },
   holy:     { no: '숨쉼섬', type: '제주', title: '00목장', date: '', images: [], post: '', desc: '' },
-  beetle:   { no: '숨쉼섬', type: '제주', title: '장수풍뎅이', date: '', tall: true, noLabel: true, images: ['media/m020_0c02bd.jpg','media/m021_195ddf.jpg'], post: '', noInsta: true,
+  beetle:   { no: '숨쉼섬', type: '제주', title: '장수풍뎅이', date: '', tall: true, noLabel: true, images: ['m020_0c02bd.jpg','m021_195ddf.jpg'], post: '', noInsta: true,
               desc: '불빛을 보고 장수풍뎅이가 많이 날아오곤 했다' },
-  rule:     { no: '머리 닿는 집', type: '제주', title: '가훈', tall: true, date: '', images: ['media/m022_a9e260.jpg'], post: '', noInsta: true, desc: '머리 닿는 집 규칙' },
-  shelf:    { no: '머리 닿는 집', type: '제주', title: '책장', tall: true, date: '', images: ['media/m023_0fc754.jpg'], post: '', noInsta: true, desc: '김영수가 좋아하는 소설가의 책들' },
-  galloper: { no: '머리 닿는 집', type: '제주', title: '갤로퍼', tall: true, noLabel: true, date: '', images: ['media/m024_e39a15.jpg','media/m025_42adfb.jpg'], post: '', noInsta: true, desc: '빡빡이에게 물려받은 김영수의 첫 차, 1994년식 갤로퍼\n진정한 남자는 수동을 몬다\n(언덕에서 시동을 꺼먹으며)' },
-  sunrise:  { no: '머리 닿는 집', type: '제주', title: '새해 일출 사냥', date: '2025년 12월 30일 ~ 2026년 1월 1일', tall: true, noInsta: true, postLabel: '인스타그램', images: ['media/m026_868a7c.jpg','media/m027_5ba65c.jpg', 'media/m028_e3d474.jpg', 'media/m029_844f51.jpg'], post: 'https://www.instagram.com/p/DSZ8vZYEmOW/?img_index=2&bqrl=dzA5bnVxejUwcjh4', desc: '2026년, 새해 첫 일출을 본 2박 3일의 캠프' },
-  house:    { no: '머리 닿는 집', type: '제주', title: '겨울잠 캠프', date: '2025년 겨울 · 2026년 초겨울', tall: true, noInsta: true, postLabel: '인스타그램', images: ['media/m030_35c567.jpg','media/m031_c86562.jpg','media/m032_f5fa69.jpg','media/m033_0f72b0.jpg','media/m034_d2442d.jpg','media/m035_234986.jpg','media/m036_5435f7.jpg','media/m037_0734fd.jpg','media/m038_4e4ddd.jpg','media/m039_3865a8.jpg','media/m040_99dec7.jpg'], post: 'https://www.instagram.com/p/DSzvEQskvbw/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==', desc: '아늑한 구옥에서의 3박4일 캠프' },
-  fern:     { no: '머리 닿는 집', type: '제주', title: '고사리 헌터', date: '2026년 봄', tall: true, noInsta: true, postLabel: '인스타그램', post: 'https://www.instagram.com/p/DZHwEf2lLTA/?dmpr=MXRqdHpubTgzcnpscQ==', images: ['media/m041_da3066.jpg', 'media/m042_86702b.jpg', 'media/m043_9e67c9.jpg','media/m044_d65c1f.jpg'], desc: '김영수는 아무도 고사리 스팟을 알려주지 않자 구글어스를 뒤져가며 고사리가 자랄 만한 스팟들을 찾아냈고,\n실제로 그곳들에서 엄청난 양의 고사리를 채집했다.\n\n고사리로 요리할 줄은 몰라서 삶고 말려 대부분 할머니께 보내드리거나 지인들에게 나눠줬다.\n\n고사리 채집 가실 분들은 연락 주세요.' },
-  swim:     { no: '숨쉼섬', type: '제주', title: '포구 수영', date: '', tall: true, noInsta: true, images: ['media/m045_072e4b.jpg','media/m046_8e911f.jpg','media/m047_85f6b9.jpg','media/m048_50ed2f.jpg','media/m049_929d18.jpg'], post: '',
+  rule:     { no: '머리 닿는 집', type: '제주', title: '가훈', tall: true, date: '', images: ['m022_a9e260.jpg'], post: '', noInsta: true, desc: '머리 닿는 집 규칙' },
+  shelf:    { no: '머리 닿는 집', type: '제주', title: '책장', tall: true, date: '', images: ['m023_0fc754.jpg'], post: '', noInsta: true, desc: '김영수가 좋아하는 소설가의 책들' },
+  galloper: { no: '머리 닿는 집', type: '제주', title: '갤로퍼', tall: true, noLabel: true, date: '', images: ['m024_e39a15.jpg','m025_42adfb.jpg'], post: '', noInsta: true, desc: '빡빡이에게 물려받은 김영수의 첫 차, 1994년식 갤로퍼\n진정한 남자는 수동을 몬다\n(언덕에서 시동을 꺼먹으며)' },
+  sunrise:  { no: '머리 닿는 집', type: '제주', title: '새해 일출 사냥', date: '2025년 12월 30일 ~ 2026년 1월 1일', tall: true, noInsta: true, postLabel: '인스타그램', images: ['m026_868a7c.jpg','m027_5ba65c.jpg', 'm028_e3d474.jpg', 'm029_844f51.jpg'], post: 'https://www.instagram.com/p/DSZ8vZYEmOW/?img_index=2&bqrl=dzA5bnVxejUwcjh4', desc: '2026년, 새해 첫 일출을 본 2박 3일의 캠프' },
+  house:    { no: '머리 닿는 집', type: '제주', title: '겨울잠 캠프', date: '2025년 겨울 · 2026년 초겨울', tall: true, noInsta: true, postLabel: '인스타그램', images: ['m030_35c567.jpg','m031_c86562.jpg','m032_f5fa69.jpg','m033_0f72b0.jpg','m034_d2442d.jpg','m035_234986.jpg','m036_5435f7.jpg','m037_0734fd.jpg','m038_4e4ddd.jpg','m039_3865a8.jpg','m040_99dec7.jpg'], post: 'https://www.instagram.com/p/DSzvEQskvbw/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==', desc: '아늑한 구옥에서의 3박4일 캠프' },
+  fern:     { no: '머리 닿는 집', type: '제주', title: '고사리 헌터', date: '2026년 봄', tall: true, noInsta: true, postLabel: '인스타그램', post: 'https://www.instagram.com/p/DZHwEf2lLTA/?dmpr=MXRqdHpubTgzcnpscQ==', images: ['m041_da3066.jpg', 'm042_86702b.jpg', 'm043_9e67c9.jpg','m044_d65c1f.jpg'], desc: '김영수는 아무도 고사리 스팟을 알려주지 않자 구글어스를 뒤져가며 고사리가 자랄 만한 스팟들을 찾아냈고,\n실제로 그곳들에서 엄청난 양의 고사리를 채집했다.\n\n고사리로 요리할 줄은 몰라서 삶고 말려 대부분 할머니께 보내드리거나 지인들에게 나눠줬다.\n\n고사리 채집 가실 분들은 연락 주세요.' },
+  swim:     { no: '숨쉼섬', type: '제주', title: '포구 수영', date: '', tall: true, noInsta: true, images: ['m045_072e4b.jpg','m046_8e911f.jpg','m047_85f6b9.jpg','m048_50ed2f.jpg','m049_929d18.jpg'], post: '',
               desc: '숨쉼섬 둘째날, 운동회 끝나고 바다 뛰어들었다가 바로 앞 포장마차에서 오뎅하나 먹어주면 그 사이 물기는 다 마르고.\n아, 끝내주는 여름!' },
-  sports:   { no: '숨쉼섬', type: '제주', title: '운동회', date: '', tall: true, noInsta: true, images: ['media/m050_fef313.jpg','media/m051_e9e64b.jpg','media/m052_0b6d7d.jpg','media/m053_625a1d.jpg','media/m054_1de03b.jpg'], post: '',
+  sports:   { no: '숨쉼섬', type: '제주', title: '운동회', date: '', tall: true, noInsta: true, images: ['m050_fef313.jpg','m051_e9e64b.jpg','m052_0b6d7d.jpg','m053_625a1d.jpg','m054_1de03b.jpg'], post: '',
               desc: '숨쉼섬 둘째날, 아직 어색한 사이일 때 운동회 한번 하고나면 한 10년 알고지낸 사이가 되버림.' },
-  snap:     { no: '숨쉼섬', type: '제주', title: '스냅 사진', date: '', tall: true, noInsta: true, images: ['media/m055_e3c3b8.jpg','media/m056_827dba.jpg','media/m057_79700a.jpg'], post: '',
+  snap:     { no: '숨쉼섬', type: '제주', title: '스냅 사진', date: '', tall: true, noInsta: true, images: ['m055_e3c3b8.jpg','m056_827dba.jpg','m057_79700a.jpg'], post: '',
               desc: '자 셋에 찍습니다. 하나 둘 셋 넷.' },
-  woodcarving: { no: '숨쉼섬', type: '제주', title: '우드카빙', date: '', tall: true, noInsta: true, images: ['media/m058_fa2675.jpg','media/m059_d630d8.jpg','media/m060_11f744.jpg','media/m061_1a6057.jpg'], post: '',
+  woodcarving: { no: '숨쉼섬', type: '제주', title: '우드카빙', date: '', tall: true, noInsta: true, images: ['m058_fa2675.jpg','m059_d630d8.jpg','m060_11f744.jpg','m061_1a6057.jpg'], post: '',
               desc: '열심히 깎고 갈아 저마다 다른 모양의 숟가락 만들기' },
   work1:    { no: '04', type: '오프라인 프로젝트', title: '개인 프로젝트 1', date: '', images: [], post: '', desc: '(설명을 입력하세요)' },
   work2:    { no: '05', type: '오프라인 프로젝트', title: '개인 프로젝트 2', date: '', images: [], post: '', desc: '(설명을 입력하세요)' },
@@ -2497,12 +2497,12 @@ function drawDiary(g, x, y, t) {                                              //
    - images 에는 사진 경로 또는 'data:image/jpeg;base64,...' 를 넣으세요 (한 쪽에 여러 장도 가능, 눌러서 크게 보기 됨). 비워 두면 '사진을 넣어 주세요'가 나와요.
    - text 안의 \n 은 줄(문단) 바꿈이에요. 글이 길어지면 창 안에서 스크롤돼요. */
 const DIARY = [
-  { date: '2025/11/15 · 서귀포', caption: '(K의 고양이)', images: ['media/m062_ae2a70.jpg'], text: '오늘은 숨쉼섬 〇기 참가자이자 제주살이를 위해 내려온 K와 O의 집에 놀러 갔다.\n두 사람은 서귀포 외곽, 벽 하나를 사이에 두고 붙어 있는 작은 구옥에 나란히 살고 있다.\n함께 점심을 먹고 나자 갑자기 O가 흉가 체험을 가보지 않겠냐고 물었다.\n흉가 체험..?' },
-  { date: '2025/11/15 · 서귀포', poster: 'media/m063_f405cd.jpg', images: ['media/m064_161409.mp4'], text: '그들은 며칠 전 우연히 근처에서 「xx산 가는 길」이라는 이름의 건물을 보게 됐는데,|관리가 하나도 안 되어 보이고, 현관문 앞 테이블에는 과도칼이 놓여져 있었다고 했다.\n따분하던 참에 잘됐다 싶어 우리는 그곳을 제대로 한번 둘러보기로 했다.\n정말 집에서 차로 3분 거리에 그 건물이 있었다.\n건물 주위에는 잡초며 높게 자란 나무들 때문에 밖에서는 그 모습이 제대로 보이지 않았다.' },
-  { date: '2025/11/15 · 서귀포', poster: 'media/m065_477f2b.jpg', images: ['media/m066_ada892.mp4'], text: '우리는 입구 쪽에 자란 빽빽한 나무들을 헤치고 좀 더 깊숙이 들어가 보았다.\n숲 안쪽은 대낮인데도 해가 들지 않아 어둡고, 쉬익쉬익하는 바람 소리가 계속해서 귓가에 스치었다.\n등골이 조금 오싹하였다.\n현관문을 찾는 것은 어렵지 않았다.\n문 한쪽은 열려 있었는데, 건물 내부가 어떤지는 어두워서 보이지 않았다.\n그런데, 현관문 앞 테이블 위에, 이들이 며칠 전에 봤다는 과도칼이 보이지 않았다...' },
-  { date: '2025/11/15 · 서귀포', poster: 'media/m067_1b2e8a.jpg', images: ['media/m068_145590.mp4'], text: '온몸에 소름이 끼친 우리는 당장 그곳에서 뛰쳐나왔다.\n며칠 전까지 있었던 칼이 도대체 어디로 갔단 말인가? 누군가가 칼을 치운 걸까?\n저 을씨년스러운 건물에 사람이 있다고? 그건 말이 안 된다. 불가능하다.\n찝찝한 기분을 떨칠 수가 없었다.\n그러던 중 우리는 마침 근처를 지나가시는, 이 동네에서 오래 사신 듯한 삼춘께 말을 걸어 보았다...' },
-  { date: '2025/11/15 · 서귀포', poster: 'media/m069_ca0d0c.jpg', images: ['media/m070_464a5e.mp4'], text: '삼춘은 우리를 대뜸 나무라시더니, 절대 저 안에 들어가지 말라고 하셨다.\n저곳은 원래 펜션이었는데, 오래전 무슨 일인지 부도가 난 이후 저대로 방치되고 있고, 경찰들도 몇 번 드나들었다고 하셨다.\n절대로 들어가면 안 된다는 삼춘의 말이 계속 맴돌았다.\n어쨌든 그날 우리는 조금은 찜찜한 기분으로 각자의 집으로 돌아왔다.\n나는 별일 없이 잘 끝났다고 생각했다.\n더 이상 아무 일도 일어나지 않을 거라고. 적어도 그때는 그렇게 믿었다...' },
-  { date: '2025/11/21 · 서귀포', images: ['media/m071_c8053d.jpg'], text: '그 일이 있고 며칠 뒤이다.\n이 당시 나와 M이라는 친구는 S네 집에서 잠시 신세를 지고 있었다.\n우리 셋은 볼일을 보러 나왔다가 마침 O와 K의 집 근처를 지나가게 되어 두 사람의 집을 방문했다.\n그런데 돌연 O가 내일모레 제주를 떠난다는 것이었다.\n우리가 이유를 계속 물어도 O는 집에 가고 싶다고만 했고,|바로 옆집에 사는 K도 몇 번이나 말렸지만 듣지 않는다고 했다.\n그렇게 우리는 갑작스럽게 O의 이별 파티를 하게 됐다.' },
+  { date: '2025/11/15 · 서귀포', caption: '(K의 고양이)', images: ['m062_ae2a70.jpg'], text: '오늘은 숨쉼섬 〇기 참가자이자 제주살이를 위해 내려온 K와 O의 집에 놀러 갔다.\n두 사람은 서귀포 외곽, 벽 하나를 사이에 두고 붙어 있는 작은 구옥에 나란히 살고 있다.\n함께 점심을 먹고 나자 갑자기 O가 흉가 체험을 가보지 않겠냐고 물었다.\n흉가 체험..?' },
+  { date: '2025/11/15 · 서귀포', poster: 'm063_f405cd.jpg', images: ['m064_161409.mp4'], text: '그들은 며칠 전 우연히 근처에서 「xx산 가는 길」이라는 이름의 건물을 보게 됐는데,|관리가 하나도 안 되어 보이고, 현관문 앞 테이블에는 과도칼이 놓여져 있었다고 했다.\n따분하던 참에 잘됐다 싶어 우리는 그곳을 제대로 한번 둘러보기로 했다.\n정말 집에서 차로 3분 거리에 그 건물이 있었다.\n건물 주위에는 잡초며 높게 자란 나무들 때문에 밖에서는 그 모습이 제대로 보이지 않았다.' },
+  { date: '2025/11/15 · 서귀포', poster: 'm065_477f2b.jpg', images: ['m066_ada892.mp4'], text: '우리는 입구 쪽에 자란 빽빽한 나무들을 헤치고 좀 더 깊숙이 들어가 보았다.\n숲 안쪽은 대낮인데도 해가 들지 않아 어둡고, 쉬익쉬익하는 바람 소리가 계속해서 귓가에 스치었다.\n등골이 조금 오싹하였다.\n현관문을 찾는 것은 어렵지 않았다.\n문 한쪽은 열려 있었는데, 건물 내부가 어떤지는 어두워서 보이지 않았다.\n그런데, 현관문 앞 테이블 위에, 이들이 며칠 전에 봤다는 과도칼이 보이지 않았다...' },
+  { date: '2025/11/15 · 서귀포', poster: 'm067_1b2e8a.jpg', images: ['m068_145590.mp4'], text: '온몸에 소름이 끼친 우리는 당장 그곳에서 뛰쳐나왔다.\n며칠 전까지 있었던 칼이 도대체 어디로 갔단 말인가? 누군가가 칼을 치운 걸까?\n저 을씨년스러운 건물에 사람이 있다고? 그건 말이 안 된다. 불가능하다.\n찝찝한 기분을 떨칠 수가 없었다.\n그러던 중 우리는 마침 근처를 지나가시는, 이 동네에서 오래 사신 듯한 삼춘께 말을 걸어 보았다...' },
+  { date: '2025/11/15 · 서귀포', poster: 'm069_ca0d0c.jpg', images: ['m070_464a5e.mp4'], text: '삼춘은 우리를 대뜸 나무라시더니, 절대 저 안에 들어가지 말라고 하셨다.\n저곳은 원래 펜션이었는데, 오래전 무슨 일인지 부도가 난 이후 저대로 방치되고 있고, 경찰들도 몇 번 드나들었다고 하셨다.\n절대로 들어가면 안 된다는 삼춘의 말이 계속 맴돌았다.\n어쨌든 그날 우리는 조금은 찜찜한 기분으로 각자의 집으로 돌아왔다.\n나는 별일 없이 잘 끝났다고 생각했다.\n더 이상 아무 일도 일어나지 않을 거라고. 적어도 그때는 그렇게 믿었다...' },
+  { date: '2025/11/21 · 서귀포', images: ['m071_c8053d.jpg'], text: '그 일이 있고 며칠 뒤이다.\n이 당시 나와 M이라는 친구는 S네 집에서 잠시 신세를 지고 있었다.\n우리 셋은 볼일을 보러 나왔다가 마침 O와 K의 집 근처를 지나가게 되어 두 사람의 집을 방문했다.\n그런데 돌연 O가 내일모레 제주를 떠난다는 것이었다.\n우리가 이유를 계속 물어도 O는 집에 가고 싶다고만 했고,|바로 옆집에 사는 K도 몇 번이나 말렸지만 듣지 않는다고 했다.\n그렇게 우리는 갑작스럽게 O의 이별 파티를 하게 됐다.' },
   { date: '2025/11/21 · 서귀포', noPhoto: true, images: [], text: '술을 마시며 우리는 며칠 전 그 버려진 펜션에 갔다 온 얘기도 하게 되었다.\n그러자 O와 K가 꿈 얘기를 했다. 둘의 꿈에서 같은 여자가 나온다고 했다.\n몸에 한자로 무엇인가가 쓰여진, 얼굴은 보이지 않는 여자.\n그 얘기를 하며 K는 O가 그 펜션에 갔다 온 이후로 자꾸 외진 산길 같은 곳을 가자고 한다며, 어딘가 이상하다고 했다.\nO는 자기는 멀쩡하다며 술을 마시면서 갑자기 어느 공포영화의 브금을 틀려고 했다.\n나와 M은 느낌이 쎄하여 틀지 말라고 거듭 얘기했다.\n하지만 그는 그 브금을 틀고 말았다. 주술처럼 웅얼거리는 소름 끼치는 소리...\n그 순간 술에 취해 잠들어 있던 S가 비명을 지르며 일어났다.\n그는 그 브금을 듣는 순간, 앞서 말한 여자의 몸에 새겨진 한자가 귀에 들린다며 소리쳤다.' },
   { date: '2025/11/21 · 서귀포', noPhoto: true, images: [], text: '그는 헛구역질을 하며 소리를 질러댔다.\nK와 O는 장난치지 말라고 했지만, 나는 굉장히 무서운 기분이 들었다.\nS는 온몸을 벌벌 떨며 손을 이마에 갖다 대고 손가락을 쥐었다 폈다를 반복했다.\n나는 M에게 얼른 집으로 돌아가자고 했다.\n취한 O와 K에게 간다고 하고, 술을 안 마신 M이 운전대를 잡았다.\n그런데 조수석에 앉은 S가 계속 그 펜션이 있는 방향으로 가자는 것이었다.\n나는 절대 안 된다며, 돌아가더라도 M에게 반대쪽 도로로 가자고 했다.\nS는 차 안에서도 온몸을 떨며 손을 이마 쪽에 올리고 의식을 하듯 쥐었다 폈다를 계속하며 중얼거렸다.\n난 그가 돌발 행동을 할까 봐 뒷좌석에서 그의 어깨를 꽉 잡고 있었고, M은 시속 20km로 운전을 했다.\n너무나 무서웠다. 무슨 일이 생길 것만 같았다.\nS가 갑자기 문을 열고 뛰쳐나갈 것만 같았고, 어둠 속에서 무엇인가가 튀어나올 것만 같았다.\n식은땀이 흐르고, 술기운이 싹 사라졌다.\n평소라면 10분밖에 안 걸리는 거리지만, 내게는 한 시간처럼 느껴졌다.\n집 앞에 도착해 차에서 내리자 그는 연거푸 토를 했다.\n나는 그제야 긴장이 풀려 다리가 후들거렸다. 살았다.\n---\n다음 날 S는 전날 있었던 일이 하나도 기억나지 않는다고 했고, O와 K도 전날 왜 갑자기 가버렸냐고 했다.\n전날 일을 또렷이 기억하는 건 나와 M뿐이었다.\n도대체 우리에게 무슨 일이 일어났던 걸까.\nO는 정말로 다음 날 제주를 떠났다.\n그리고 한 달 뒤쯤, 갑자기 K도 제주를 떠났다.\n그날 우리가 그 펜션에 가까이 가서 이런 일이 벌어진 걸까?\n그날 그 펜션 쪽으로 차를 돌렸으면 무슨 일이 벌어졌을까? 알 수 없는 일이다.\n확실한 것은 지금까지의 기록은 전부 사실이고,\n~내가 겪은 것 중 가장 무서운 경험이라는 것이다.' }
 ];
@@ -3728,14 +3728,14 @@ function openBoardOld() {
 
 /* 클로징 파티 부스 · 굿즈 아카이브 (img / images 칸에 이미지(data URL 또는 경로)를 넣으면 사진으로 바뀜) */
 const GOODS = [
-  { id: 'bandana', name: '반다나', price: '10,000원', tag: '판매', type: 'single', desc: '활용도가 참 조아요', thumb: 'media/m072_684554.jpg', unfold: { fold: 'media/m073_969c65.jpg', open: 'media/m074_d1edd3.jpg' }, images: [] },
-  { id: 'tee', name: '티셔츠', price: '20,000원', tag: '판매', type: 'single', thumb: 'media/m075_59c30d.jpg', desc: '당신이 숨쉼섬 참가자라면 자신의 이름을 찾아 동그라미를 그려보세요', images: ['media/m076_861582.jpg'] },
-  { id: 'pin', name: '핀뱃지', price: '3,000원', tag: '4종 구성', type: 'list', thumb: 'media/m077_2d9607.jpg', desc: '핀뱃지 4종.',
-    items: [{ name: '핀뱃지 ①', desc: '', img: 'media/m078_0d7c36.jpg' }, { name: '핀뱃지 ②', desc: '', img: 'media/m079_f51e1f.jpg' }, { name: '핀뱃지 ③', desc: '', img: 'media/m080_cf48c1.jpg' }, { name: '핀뱃지 ④', desc: '', img: 'media/m081_ab6508.jpg' }] },
-  { id: 'towel', name: '비치타올', price: '15,000원', tag: '판매', type: 'single', desc: '딱 1장 제작', ltd: '한정수량', thumb: 'media/m082_a31876.jpg', images: ['media/m083_52c9c8.jpg'] },
-  { id: 'keyring', name: '키링', price: '증정', free: true, tag: '비매품', type: 'single', desc: '알록달록 키링\n맘에 드는 색깔을 골라보아요', images: ['media/m084_b3082d.jpg'] },
-  { id: 'sticker', name: '스티커', price: '증정', free: true, tag: '비매품 · 4종', type: 'fan', thumb: 'media/m085_410394.jpg', desc: '굿즈 구매시 나누어주던 스티커. 최소수량이 500장이라 총 2000장 만들어 버렸고, 마지막 구매자에게 남은 1460장을 전부 나눠줌.',
-    items: [{ name: '스티커 ①', img: 'media/m086_0a083b.jpg' }, { name: '스티커 ②', img: 'media/m087_60c778.jpg' }, { name: '스티커 ③', img: 'media/m088_5c09c7.jpg' }, { name: '스티커 ④', img: 'media/m089_b1ede6.jpg' }] }
+  { id: 'bandana', name: '반다나', price: '10,000원', tag: '판매', type: 'single', desc: '활용도가 참 조아요', thumb: 'm072_684554.jpg', unfold: { fold: 'm073_969c65.jpg', open: 'm074_d1edd3.jpg' }, images: [] },
+  { id: 'tee', name: '티셔츠', price: '20,000원', tag: '판매', type: 'single', thumb: 'm075_59c30d.jpg', desc: '당신이 숨쉼섬 참가자라면 자신의 이름을 찾아 동그라미를 그려보세요', images: ['m076_861582.jpg'] },
+  { id: 'pin', name: '핀뱃지', price: '3,000원', tag: '4종 구성', type: 'list', thumb: 'm077_2d9607.jpg', desc: '핀뱃지 4종.',
+    items: [{ name: '핀뱃지 ①', desc: '', img: 'm078_0d7c36.jpg' }, { name: '핀뱃지 ②', desc: '', img: 'm079_f51e1f.jpg' }, { name: '핀뱃지 ③', desc: '', img: 'm080_cf48c1.jpg' }, { name: '핀뱃지 ④', desc: '', img: 'm081_ab6508.jpg' }] },
+  { id: 'towel', name: '비치타올', price: '15,000원', tag: '판매', type: 'single', desc: '딱 1장 제작', ltd: '한정수량', thumb: 'm082_a31876.jpg', images: ['m083_52c9c8.jpg'] },
+  { id: 'keyring', name: '키링', price: '증정', free: true, tag: '비매품', type: 'single', desc: '알록달록 키링\n맘에 드는 색깔을 골라보아요', images: ['m084_b3082d.jpg'] },
+  { id: 'sticker', name: '스티커', price: '증정', free: true, tag: '비매품 · 4종', type: 'fan', thumb: 'm085_410394.jpg', desc: '굿즈 구매시 나누어주던 스티커. 최소수량이 500장이라 총 2000장 만들어 버렸고, 마지막 구매자에게 남은 1460장을 전부 나눠줌.',
+    items: [{ name: '스티커 ①', img: 'm086_0a083b.jpg' }, { name: '스티커 ②', img: 'm087_60c778.jpg' }, { name: '스티커 ③', img: 'm088_5c09c7.jpg' }, { name: '스티커 ④', img: 'm089_b1ede6.jpg' }] }
 ];
 function gImg(src, label, cls) {
   const d = el('div', 'gimg' + (src ? ' has' : '') + (cls ? ' ' + cls : ''), src ? '' : (label || 'IMAGE'));
@@ -3743,10 +3743,10 @@ function gImg(src, label, cls) {
   return d;
 }
 const PARTY = {
-  photos: ['media/m090_0fe0d1.jpg'],                                                                 // 현장 사진 (data URL 또는 경로) — 비어 있으면 회색 빈칸으로 표시
+  photos: ['m090_0fe0d1.jpg'],                                                                 // 현장 사진 (data URL 또는 경로) — 비어 있으면 회색 빈칸으로 표시
   intro: ['환상의 여름을 보냈던 숨쉼섬의 마지막을 장식한 클로징 파티.', '전국 각지의 참가자들이 숨쉼섬을 추억하기 위해 와줬어요.'],
   info: [['날짜', '2025년 11월 8일'], ['장소', '잠실의 어느 펍']],
-  exhibit: { desc: '숨쉼섬 캠프 동안 함께 했던 물건들', images: ['media/m091_c4fc4c.jpg', 'media/m092_321c07.jpg', 'media/m093_a54be3.jpg', 'media/m094_8dd77f.jpg', 'media/m095_b13b3c.jpg'] }
+  exhibit: { desc: '숨쉼섬 캠프 동안 함께 했던 물건들', images: ['m091_c4fc4c.jpg', 'm092_321c07.jpg', 'm093_a54be3.jpg', 'm094_8dd77f.jpg', 'm095_b13b3c.jpg'] }
 };
 let partyTimers = [];
 let gunfRaf = 0;
@@ -4078,8 +4078,8 @@ function openListGroup(gr) {
   showModal();
 }
 const ARCH_GROUPS = [   // 아카이브 페이지 (브랜드 사이트처럼 사진 줄 + 정보): period=운영 기간, place=장소, 구성은 keys의 제목으로 자동
-  { title: '머리 닿는 집', summary: '제주의 50년된 시골집을 직접 고치고 꾸며 사람들을 맞이한 공간', photos: ['media/m096_38e092.jpg', 'media/m097_ab7a16.jpg', 'media/m098_e2bf4a.jpg', 'media/m099_5ee3ab.jpg', 'media/m100_dcd272.jpg', 'media/m101_834d3e.jpg'], facts: [], head: '진행한 프로젝트', desc: '', tag: '', sections: [{ keys: ['sunrise', 'house', 'hallasan', 'fern', 'galloper'] }] },
-  { title: '숨쉼섬', summary: '마음 맞는 친구들과 진행한 조용한 바닷가마을 공천포에서의 4박 5일 캠프', photos: ['media/m102_75170a.jpg','media/m103_2d9970.jpg','media/m104_2d06fd.jpg','media/m105_cb60f7.jpg','media/m106_8bf18d.jpg','media/m107_c20f4f.jpg','media/m108_9ece9b.jpg','media/m109_4e093d.jpg','media/m110_4fe40b.jpg','media/m111_bcd5e6.jpg'], facts: [['진행', '4박 5일']], insta: true, desc: '제주의 조용한 바닷가 마을에서 열린 캠프.\n다들 처음 보는 사이로 왔다가, 오래된 친구가 되어 돌아갔어요.', period: '2025년 여름내내 (1기~17기)', place: '제주', tag: '4박 5일 · 17기', sections: [{ label: '프로그램', keys: ['camp', 'swim', 'snap', 'sports', 'woodcarving'] }, { label: '마지막 행사', keys: ['goods'] }] }
+  { title: '머리 닿는 집', summary: '제주의 50년된 시골집을 직접 고치고 꾸며 사람들을 맞이한 공간', photos: ['m096_38e092.jpg', 'm097_ab7a16.jpg', 'm098_e2bf4a.jpg', 'm099_5ee3ab.jpg', 'm100_dcd272.jpg', 'm101_834d3e.jpg'], facts: [], head: '진행한 프로젝트', desc: '', tag: '', sections: [{ keys: ['sunrise', 'house', 'hallasan', 'fern', 'galloper'] }] },
+  { title: '숨쉼섬', summary: '마음 맞는 친구들과 진행한 조용한 바닷가마을 공천포에서의 4박 5일 캠프', photos: ['m102_75170a.jpg','m103_2d9970.jpg','m104_2d06fd.jpg','m105_cb60f7.jpg','m106_8bf18d.jpg','m107_c20f4f.jpg','m108_9ece9b.jpg','m109_4e093d.jpg','m110_4fe40b.jpg','m111_bcd5e6.jpg'], facts: [['진행', '4박 5일']], insta: true, desc: '제주의 조용한 바닷가 마을에서 열린 캠프.\n다들 처음 보는 사이로 왔다가, 오래된 친구가 되어 돌아갔어요.', period: '2025년 여름내내 (1기~17기)', place: '제주', tag: '4박 5일 · 17기', sections: [{ label: '프로그램', keys: ['camp', 'swim', 'snap', 'sports', 'woodcarving'] }, { label: '마지막 행사', keys: ['goods'] }] }
 ];
 const ARCH_REC = {   // 아카이브 화면 표시용: title(이름 바꿈) · sub(기간·장소) · pseudo(상세 화면 없이 사진만)
   hallasan: { desc: '13명을 모집해 함께 한라산에 오른 등반 프로젝트.', sub: '2025년 3월' },
@@ -4121,8 +4121,8 @@ function navBar(tab, crumbs) {
 }
 function closeAll() { ARCH_BACK = null; closeModal(); }   // 「닫기」: 이전 화면 말고 아예 닫기 (이전 화면은 ◂ 버튼)
 function archGo(back, key) { const y = sheet.scrollTop; ARCH_BACK = function () { back(); sheet.scrollTop = y; }; if (key === 'goods') openParty('home'); else openArchive(key); }
-const ARCH_POSTERS = ['media/m112_92ba02.jpg','media/m113_688408.jpg'];
-const ARCH_CLOSING4 = 'media/m114_7c66d9.jpg';
+const ARCH_POSTERS = ['m112_92ba02.jpg','m113_688408.jpg'];
+const ARCH_CLOSING4 = 'm114_7c66d9.jpg';
 function archPhotos(key) { if (key === 'sunrise') { const si = ARCHIVE.sunrise.images; return [si[0], si[1], si[2], ARCHIVE.house.images[9], si[3]].filter(Boolean); } if (key === 'house') return ARCHIVE.house.images.filter(function (u, i) { return i !== 9; }); if (ARCH_REC[key] && ARCH_REC[key].pseudo) return ARCH_REC[key].photos || []; if (key === 'goods') { const gl = ARCH_POSTERS.concat(PARTY.photos).concat(PARTY.exhibit.images).filter(Boolean); gl.splice(3, 0, ARCH_CLOSING4); return gl; } return (ARCHIVE[key].images || []).filter(function (u) { return !/^data:video|\.mp4/.test(u); }); }
 function archStrip(srcs, onClick) {
   const st = el('div', 'ap-strip');
@@ -4200,7 +4200,7 @@ function openAbout() {
   sheet.textContent = '';
   sheet.appendChild(navBar(0));
   sheet.appendChild(el('h2', '', '김재밌는거해요'));
-  const ph = el('img', 'aboutph'); ph.alt = '김영수'; ph.src = 'media/m115_1b2b92.jpg';
+  const ph = el('img', 'aboutph'); ph.alt = '김영수'; ph.src = 'm115_1b2b92.jpg';
   sheet.appendChild(ph);
   sheet.appendChild(el('p', 'desc', '본명은 김영수입니다.\n사람들을 모아 재밌는 일을 벌이며 인생의 의미를 찾아요.\n지금까지 캠프와 등산 등 다양한 프로젝트를 기획하고 운영해 왔어요.\n제주에서뿐 아니라 어디서든 사람들과 새로운 경험을 만들어 보고 싶습니다!'));
   const act = el('div', 'actions');
