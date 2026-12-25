@@ -246,6 +246,7 @@ body.touch #pad{display:block;}
 #lb .lbp{left:0}#lb .lbq{right:0}
 #lb .lbc{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;}
 #lb .lbh{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));text-align:center;font-size:11px;color:rgba(255,255,255,.6);text-shadow:1px 1px 0 #000;pointer-events:none;transition:opacity .6s;}
+.viewer.tall.std{height:calc(88vh - 244px);height:calc(88dvh - 244px);}.viewer.tall.std .track,.viewer.tall.std .slide{height:100%;}.viewer.tall.std img,.viewer.tall.std video{max-height:100%;}   /* 모든 자세히 보기 창을 같은 높이로 */
 .viewer.tall .track{align-items:stretch;}.viewer.tall .slide{height:auto;}   /* 가로·세로 사진이 섞여도 각 사진이 칸의 정중앙에 */
 .viewer.uni .slide{height:auto;aspect-ratio:var(--ar,7/8);}
 .viewer.uni.sq .slide{aspect-ratio:1/1;}
@@ -2857,26 +2858,35 @@ function advanceMove(e, dt, speed) {
   return false;
 }
 function locked() { return state !== 'play' || dlg.active || modalOpen || fading || (typeof INTRO !== 'undefined' && INTRO && INTRO.lock); }
+const KDIR = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' };
+let keyOrder = [], joySec = null;
 function inputDir() {
   if (joyDir) return joyDir;
+  for (let i = keyOrder.length - 1; i >= 0; i--) if (keys[keyOrder[i]] && KDIR[keyOrder[i]]) return KDIR[keyOrder[i]];   // 마지막에 누른 방향이 우선
   if (keys.arrowup || keys.w) return 'up';
   if (keys.arrowdown || keys.s) return 'down';
   if (keys.arrowleft || keys.a) return 'left';
   if (keys.arrowright || keys.d) return 'right';
   return null;
 }
+let runK = 0;
+function moveSpeed(dt) {   // 걷기 3.75칸/초(=초당 60픽셀), 달리기 5.6칸/초(=초당 90픽셀): 프레임마다 밀리는 픽셀 수가 고르게 떨어져 끊겨 보이지 않음. B를 누르면 0.3초에 걸쳐 서서히 빨라짐
+  const run = keys.shift || bHeld;
+  runK = run ? Math.min(1, runK + dt / 0.3) : Math.max(0, runK - dt / 0.15);
+  return run ? 8 : 4.5;
+}
 function updatePlayer(dt) {
   if (P.moving) {
-    if (!advanceMove(P, dt, (keys.shift || bHeld) ? 8 : 4.5)) return;   // 조이스틱을 살살 밀면 걷고, 끝까지 밀수록 부드럽게 빨라져 달림
+    if (!advanceMove(P, dt, moveSpeed(dt))) return;   // 조이스틱을 살살 밀면 걷고, 끝까지 밀수록 부드럽게 빨라져 달림
     if (checkTrigger()) return;
   }
   if (locked()) return;
   const d = inputDir();
   if (!d) { P.idle = true; P.carry = 0; return; }
-  if (P.idle && d !== P.dir) { P.dir = d; P.turnT = 0.1; P.idle = false; P.carry = 0; return; }
+  if (P.idle && d !== P.dir && !(keys.shift || bHeld)) { P.dir = d; P.turnT = 0.08; P.idle = false; P.carry = 0; return; }
   P.idle = false;
   if (P.turnT > 0) { P.turnT -= dt; P.carry = 0; return; }
-  tryMove(P, d, cur);
+  if (!tryMove(P, d, cur) && joyDir && joySec && joySec !== d) { if (!tryMove(P, joySec, cur)) P.dir = d; }   // 모서리: 비스듬히 밀었는데 앞이 막혔으면 옆 방향으로 슬쩍 돌아감
 }
 function checkTrigger() {
   const c = gget(cur.grid, P.x, P.y);
@@ -3221,6 +3231,46 @@ addEventListener('keydown', function (e) {                                  // �
   else if (e.key === 'ArrowRight') lbShow(LB.i + 1);
 }, true);
 
+function photoStrip(srcs, ph, auto) {   // 사진·영상을 틀(회색 테두리·여백) 없이 줄로 이어 붙임: 옆으로 넘겨 보기, 사진을 누르면 크게 보기. 가로 사진도 잘리지 않고 통째로 보임
+  const strip = el('div');
+  strip.style.cssText = 'display:flex;gap:8px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 0 12px;padding-bottom:4px;scrollbar-width:none;cursor:grab;';
+  const tile = 'flex:none;display:block;height:calc(88vh - 244px);height:calc(88dvh - 244px);width:auto;max-width:none;scroll-snap-align:start;';   // 모든 사진을 같은 높이로(가로 사진은 옆으로 길게)
+  const isVid = function (u) { return u && (u.indexOf('data:video') === 0 || /\.(mp4|webm|mov)(\?|$)/i.test(u)); };
+  const photos = srcs.filter(function (u) { return !isVid(u); });
+  let wasDrag = false;
+  srcs.forEach(function (src, k) {
+    if (isVid(src)) {
+      const vd = el('video'); VIDS.push(vd);
+      vd.src = src; vd.controls = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.preload = auto ? 'auto' : 'metadata';
+      if (auto) { vd.muted = true; vd.loop = true; vd.autoplay = true; vd.setAttribute('muted', ''); }       // 짧은 영상: 소리 없이 반복, 컨트롤로 소리 켤 수 있음
+      vd.style.cssText = tile + 'background:#000;';
+      const duckChk = function () { if (!vd.paused && !vd.muted && vd.volume > 0) { videoDuck = true; duckMusic(0); } else videoUnduck(); };
+      vd.addEventListener('play', duckChk); vd.addEventListener('volumechange', duckChk); vd.addEventListener('pause', videoUnduck); vd.addEventListener('ended', videoUnduck);
+      strip.appendChild(vd);
+    } else {
+      const im = el('img'); im.src = src; im.alt = (ph || '사진') + ' ' + (k + 1); im.draggable = false; im.decoding = 'async';
+      im.style.cssText = tile + 'cursor:zoom-in;';
+      im.addEventListener('click', function () { if (wasDrag) { wasDrag = false; return; } sfx('a'); lbOpen(photos, photos.indexOf(src), ph || ''); });
+      strip.appendChild(im);
+    }
+  });
+  let dragX = null, startL = 0, moved = false;                                  // 마우스로도 끌어서 넘기기 (터치는 기본 스와이프)
+  strip.addEventListener('mousedown', function (e) { dragX = e.clientX; startL = strip.scrollLeft; moved = false; wasDrag = false; });
+  window.addEventListener('mousemove', function mm(e) {
+    if (dragX === null) return;
+    if (!strip.isConnected) { window.removeEventListener('mousemove', mm); return; }
+    const dx = e.clientX - dragX;
+    if (Math.abs(dx) > 4) { moved = true; strip.style.scrollSnapType = 'none'; }
+    if (moved) strip.scrollLeft = startL - dx;
+  });
+  window.addEventListener('mouseup', function mu(e) {
+    if (!strip.isConnected) { window.removeEventListener('mouseup', mu); return; }
+    if (dragX === null) return;
+    dragX = null; strip.style.scrollSnapType = 'x mandatory';
+    if (moved) wasDrag = true;
+  });
+  return strip;
+}
 function openArchive(key, custom) {
   stopVideos(); videoUnduck();
   const a = custom || ARCHIVE[key];
@@ -3239,9 +3289,10 @@ function openArchive(key, custom) {
     if (!custom && ARCH_BACK && archCrumbs(key)) sheet.appendChild(navBar(1, archCrumbs(key)));
     if (!a.noLabel) sheet.appendChild(el('div', 'no', a.labelText || ('PROJECT ' + a.no + (a.type ? ' · ' + a.type : ''))));
     sheet.appendChild(el('h2', '', a.title));
-    const v = el('div', a.tall ? 'viewer tall' : 'viewer');
+    const v = el('div', a.tall ? (a.manualVideo ? 'viewer tall' : 'viewer tall std') : 'viewer');
     track = null; cnt = null;
-    if (imgs.length) {
+    const strip = a.tall && !a.manualVideo && imgs.length > 0;   // 사진 줄 방식(틀 없음)
+    if (imgs.length && !strip) {
       track = el('div', 'track');
       const photos = imgs.filter(function (u) { return u.indexOf('data:video') !== 0 && !/\.(mp4|webm|mov)(\?|$)/i.test(u); });
       let mvid = null;
@@ -3277,10 +3328,10 @@ function openArchive(key, custom) {
         track.appendChild(slide);
       });
       v.appendChild(track);
-    } else {
+    } else if (!strip) {
       v.appendChild(el('div', 'empty', a.emptyText || '아직 등록된 이미지가 없어요\nARCHIVE의 images에 사진 경로를 넣어 주세요'));
     }
-    if (imgs.length > 1) {
+    if (imgs.length > 1 && !strip) {
       v.appendChild(makeBtn('nav prev', '◀', function () { go(-1); }));
       v.appendChild(makeBtn('nav next', '▶', function () { go(1); }));
       cnt = el('div', 'count', '1 / ' + imgs.length);
@@ -3321,7 +3372,7 @@ function openArchive(key, custom) {
         }
       });
     }
-    sheet.appendChild(v);
+    sheet.appendChild(strip ? photoStrip(imgs, a.title, true) : v);
     if (a.date) sheet.appendChild(el('div', 'meta', a.date));
     String(a.desc || '').split('\n').forEach(function (line, k) {   // 문장(줄)마다 문단으로 나눠 간격을 둠
       if (line.trim() === '---') sheet.appendChild(el('div', 'dline'));
@@ -3348,7 +3399,7 @@ function openArchive(key, custom) {
   }
   // 세로 사진 창: 설명이 길어서 창이 넘치면 넘친 만큼 사진을 줄여 닫기까지 한 화면에 보이게
   function fit() {
-    if (!a.tall || !track || !sheet.isConnected || a.manualVideo) return;                     // 일기장은 사진·영상 칸을 줄이지 않고, 글이 길면 창을 스크롤
+    if (!a.tall || !track || !sheet.isConnected || a.manualVideo || track.parentNode.classList.contains('std')) return;                     // 일기장은 사진·영상 칸을 줄이지 않고, 글이 길면 창을 스크롤
     const imgs = track.querySelectorAll('img,video');
     const first = imgs[0];
     if (!first) return;
@@ -3751,19 +3802,26 @@ const PARTY = {
 let partyTimers = [];
 let gunfRaf = 0;
 function partyClear() { partyTimers.forEach(clearTimeout); partyTimers = []; cancelAnimationFrame(gunfRaf); }
-function carousel(srcs, ph, sq, ratio) {                                               // 갤로퍼 등 다른 아카이브와 같은 슬라이드: ◀ ▶ 버튼, 끌어서 넘기기, 'n / 전체', 점 표시, 사진을 누르면 크게 보기
+function carousel(srcs, ph, sq, ratio, std) {                                               // 갤로퍼 등 다른 아카이브와 같은 슬라이드: ◀ ▶ 버튼, 끌어서 넘기기, 'n / 전체', 점 표시, 사진을 누르면 크게 보기
   const imgs = srcs.length ? srcs : [''];
-  const v = el('div', 'viewer tall uni' + (sq ? ' sq' : ''));                       // 사진 크기를 한 가지 비율로 통일(빈 칸 없이 꽉 채움)
+  const v = el('div', std ? 'viewer tall std' : 'viewer tall uni' + (sq ? ' sq' : ''));                       // 사진 크기를 한 가지 비율로 통일(빈 칸 없이 꽉 채움)
   if (ratio) { v.style.setProperty('--ar', ratio); v.style.setProperty('--op', '50% 100%'); }                  // 가로 사진: 위쪽을 잘라 내고 아래(사람들)를 남김
   const track = el('div', 'track');
   let i = 0, wasDrag = false;
-  const photos = srcs.slice();
+  const isVid = function (u) { return u && (u.indexOf('data:video') === 0 || /\.(mp4|webm|mov)(\?|$)/i.test(u)); };
+  const photos = srcs.filter(function (u) { return !isVid(u); });
   function width() { return track.clientWidth; }
   imgs.forEach(function (src, k) {
     const slide = el('div', 'slide');
-    if (src) {
+    if (isVid(src)) {
+      const vd = el('video'); VIDS.push(vd);
+      vd.src = src; vd.controls = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.preload = 'metadata';
+      const duckChk = function () { if (!vd.paused && !vd.muted && vd.volume > 0) { videoDuck = true; duckMusic(0); } else videoUnduck(); };
+      vd.addEventListener('play', duckChk); vd.addEventListener('volumechange', duckChk); vd.addEventListener('pause', videoUnduck); vd.addEventListener('ended', videoUnduck);
+      slide.appendChild(vd);
+    } else if (src) {
       const im = el('img'); im.src = src; im.alt = (ph || 'IMAGE') + ' ' + (k + 1); im.draggable = false; im.decoding = 'async';
-      im.addEventListener('click', function () { if (wasDrag) { wasDrag = false; return; } lbOpen(photos, k, ph || ''); });
+      im.addEventListener('click', function () { if (wasDrag) { wasDrag = false; return; } lbOpen(photos, photos.indexOf(src), ph || ''); });
       slide.appendChild(im);
     } else slide.appendChild(gImg('', (ph || 'IMAGE') + ' ' + (k + 1), 'wide'));
     track.appendChild(slide);
@@ -4077,9 +4135,16 @@ function openListGroup(gr) {
   sheet.appendChild(act);
   showModal();
 }
+const GWANAK_PHOTOS = ['media/gwanak/g01.jpg', 'media/gwanak/g02.jpg', 'media/gwanak/g03.jpg', 'media/gwanak/g04.jpg'];
+const GWANAK_VIDEO = 'media/gwanak/g05.mp4';
+ARCHIVE.gwanak = { no: '관악산 등산', type: '서울', title: '관악산 등산', date: '2026년 12월 4일', tall: true, noLabel: true, noInsta: true, images: GWANAK_PHOTOS.concat([GWANAK_VIDEO]), post: '', desc: '2026년 핫플이었던 관악산 정기받으러 처음보는 5명이서 등산.' };
+const JEBI_PHOTOS = ['media/jebi/j01.jpg', 'media/jebi/j02.jpg', 'media/jebi/j03.jpg', 'media/jebi/j04.jpg'];
+const JEBI_VIDEO = 'media/jebi/j05.mp4';
 const ARCH_GROUPS = [   // 아카이브 페이지 (브랜드 사이트처럼 사진 줄 + 정보): period=운영 기간, place=장소, 구성은 keys의 제목으로 자동
   { title: '머리 닿는 집', summary: '제주의 50년된 시골집을 직접 고치고 꾸며 사람들을 맞이한 공간', photos: ['m096_38e092.jpg', 'm097_ab7a16.jpg', 'm098_e2bf4a.jpg', 'm099_5ee3ab.jpg', 'm100_dcd272.jpg', 'm101_834d3e.jpg'], facts: [], head: '진행한 프로젝트', desc: '', tag: '', sections: [{ keys: ['sunrise', 'house', 'hallasan', 'fern', 'galloper'] }] },
-  { title: '숨쉼섬', summary: '마음 맞는 친구들과 진행한 조용한 바닷가마을 공천포에서의 4박 5일 캠프', photos: ['m102_75170a.jpg','m103_2d9970.jpg','m104_2d06fd.jpg','m105_cb60f7.jpg','m106_8bf18d.jpg','m107_c20f4f.jpg','m108_9ece9b.jpg','m109_4e093d.jpg','m110_4fe40b.jpg','m111_bcd5e6.jpg'], facts: [['진행', '4박 5일']], insta: true, desc: '제주의 조용한 바닷가 마을에서 열린 캠프.\n다들 처음 보는 사이로 왔다가, 오래된 친구가 되어 돌아갔어요.', period: '2025년 여름내내 (1기~17기)', place: '제주', tag: '4박 5일 · 17기', sections: [{ label: '프로그램', keys: ['camp', 'swim', 'snap', 'sports', 'woodcarving'] }, { label: '마지막 행사', keys: ['goods'] }] }
+  { title: '숨쉼섬', summary: '마음 맞는 친구들과 진행한 조용한 바닷가마을 공천포에서의 4박 5일 캠프', photos: ['m102_75170a.jpg','m103_2d9970.jpg','m104_2d06fd.jpg','m105_cb60f7.jpg','m106_8bf18d.jpg','m107_c20f4f.jpg','m108_9ece9b.jpg','m109_4e093d.jpg','m110_4fe40b.jpg','m111_bcd5e6.jpg'], facts: [['인원', '기수당 7~15명'], ['진행', '4박 5일']], insta: true, desc: '제주의 조용한 바닷가 마을에서 열린 캠프.\n다들 처음 보는 사이로 왔다가, 오래된 친구가 되어 돌아갔어요.', period: '2025년 여름내내 (1기~17기)', place: '제주', tag: '4박 5일 · 17기', sections: [{ label: '주요 프로그램', keys: ['camp', 'swim', 'snap', 'sports', 'woodcarving'] }, { label: '마지막 행사', keys: ['goods'] }] },
+  { title: '관악산 등산', summary: '2026년 핫플이었던 관악산 정기받으러 처음보는 5명이서 등산.', photos: GWANAK_PHOTOS, gallery: GWANAK_PHOTOS, video: GWANAK_VIDEO, post: 'https://www.instagram.com/reel/DgXW5dBy2rA/?jplx=dzd4N21zc3JlY2ww', facts: [['장소', '과천향교 → 연주대'], ['날짜', '2026년 12월 4일'], ['인원', '5명']], desc: '', tag: '', sections: [] },
+  { title: '제비집 연말 파티', summary: '연희동의 제비집에서 시작하지 못한 꿈을 품고 있는 사람들과 함께, 서로를 응원하는 연말 파티.', photos: JEBI_PHOTOS, gallery: JEBI_PHOTOS, video: JEBI_VIDEO, post: 'https://www.instagram.com/reel/DgtvSSAyPEi/?dmpr=NXZ5cm5qdzdleG9p', facts: [['장소', '서울 연희동'], ['날짜', '2026년 12월 13일'], ['인원', '한 타임당 4명']], desc: '', tag: '', sections: [] }
 ];
 const ARCH_REC = {   // 아카이브 화면 표시용: title(이름 바꿈) · sub(기간·장소) · pseudo(상세 화면 없이 사진만)
   hallasan: { desc: '13명을 모집해 함께 한라산에 오른 등반 프로젝트.', sub: '2025년 3월' },
@@ -4167,10 +4232,14 @@ function openArchiveGroup(gr) {   // 묶음 안: 설명 · 정보 · 기록마�
   sheet.textContent = '';
   sheet.appendChild(navBar(1, [{ t: gr.title }]));
   sheet.appendChild(el('h2', '', gr.head || gr.title));
+  if (gr.gallery) {   // 한 번짜리 프로젝트: 크게 보이는 사진 줄(옆으로 넘김) + 영상 → 소개
+    sheet.appendChild(photoStrip(gr.gallery.concat(gr.video ? [gr.video] : []), gr.title, false));   // 다른 자세히 보기와 같은 사진 줄
+    if (gr.summary) sheet.appendChild(el('p', 'desc', gr.summary));
+  }
   if (gr.desc) sheet.appendChild(el('p', 'desc', gr.desc));
   sheet.appendChild(archInfo(gr));
   if (gr.insta) {
-    const ig = makeBtn('btn ap-ig', '인스타그램', function () { sfx('a'); igMsg.style.display = 'block'; });
+    const ig = makeBtn('btn primary ap-ig', '인스타그램', function () { sfx('a'); igMsg.style.display = 'block'; });
     const igMsg = el('p', 'ap-igmsg', '숨쉼섬 인스타 계정이 날아가 버렸어요 ㅠㅠ');
     igMsg.style.display = 'none';
     sheet.appendChild(ig); sheet.appendChild(igMsg);
@@ -4190,7 +4259,8 @@ function openArchiveGroup(gr) {   // 묶음 안: 설명 · 정보 · 기록마�
     });
   });
   const act = el('div', 'actions');
-  act.appendChild(makeBtn('btn primary', '◂ 아카이브', function () { sfx('a'); openArchivePage(); }));
+  if (gr.post) act.appendChild(makeLink('btn primary', gr.post, gr.postLabel || '인스타그램'));
+  act.appendChild(makeBtn(gr.gallery ? 'btn' : 'btn primary', '◂ 아카이브', function () { sfx('a'); openArchivePage(); }));
   act.appendChild(makeBtn('btn', '닫기', closeAll));
   sheet.appendChild(act);
   showModal();
@@ -4570,6 +4640,19 @@ $('sndBtn').onclick = function () {
     const q = c.getContext('2d'); q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.drawImage(img, 0, 0, w, h);
     q.globalCompositeOperation = 'source-atop'; q.fillStyle = 'rgba(165,200,235,' + al + ')'; q.fillRect(0, 0, w, h); return c;
   }
+  const SHR = new Map();
+  function shrunk(img, size, hz) {   // 한 칸씩 정확히 줄인 캐릭터(색은 평균, 테두리는 또렷하게) + 멀리 있는 듯 하늘색을 살짝 섞음
+    let m = SHR.get(img); if (!m) { m = {}; SHR.set(img, m); }
+    const key = size + '_' + hz; if (m[key]) return m[key];
+    const c = document.createElement('canvas'); c.width = c.height = size; const q = c.getContext('2d');
+    q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.drawImage(img, 0, 0, size, size);
+    const d = q.getImageData(0, 0, size, size), a = d.data, mix = hz * 0.5;
+    for (let i = 0; i < a.length; i += 4) {
+      a[i + 3] = a[i + 3] >= 110 ? 255 : 0;
+      a[i] = Math.round(a[i] + (165 - a[i]) * mix); a[i + 1] = Math.round(a[i + 1] + (198 - a[i + 1]) * mix); a[i + 2] = Math.round(a[i + 2] + (232 - a[i + 2]) * mix);
+    }
+    q.putImageData(d, 0, 0); m[key] = c; return c;
+  }
   const HZ_HOUSE = haze(IMG.house, 15, 0.32, 14), HZ_CAR = haze(IMG.galloper, 7, 0.6);
   let leaveAt = 0, stopAt = 0, idleX = 0, sx0 = 0, lastNow = 0, acc = 0;
   const parts = [];
@@ -4610,7 +4693,7 @@ $('sndBtn').onclick = function () {
     }
     const sp = CH[0], dt = leaveAt ? (now - leaveAt) / 1000 : -1, f0 = fy + 14, pdt = Math.min(0.05, Math.max(0, (now - lastNow) / 1000));
     lastNow = now;
-    let x, foot = f0, s = 1, img, hop = 0, rate = 0, dirx = 0;
+    let x, foot = f0, s = 1, img, hop = 0, rate = 0, dirx = 0, far = 0;
     if (dt < 0) {                                                   // 누르기 전: 길 위를 좌우로 왔다갔다
       const ph = t * 0.7, fr = Math.floor(t * 6) % 2 ? 1 : 2;
       dirx = Math.cos(ph) > 0 ? 1 : -1; idleX = cx - 8 + Math.round(Math.sin(ph) * W * 0.34); x = idleX;
@@ -4618,7 +4701,7 @@ $('sndBtn').onclick = function () {
     } else {                                                        // 누른 뒤: 뒤돌아서 길로 달려감
       if (dt < 0.35) { x = sx0; img = sp.up[0]; }
       else if (dt < 0.9) { const k = (dt - 0.35) / 0.55; x = sx0 + (cx - 8 - sx0) * k; foot = f0 - 6 * k; rate = 24; }
-      else { const k = Math.min(1, (dt - 0.9) / 1.3), e = k * (2 - k); s = 1 - 0.65 * e; foot = f0 - 6 + (hz + 2 - (f0 - 6)) * e; x = cx - Math.round(16 * s) / 2; rate = 24; }
+      else { const k = Math.min(1, (dt - 0.9) / 1.3), e = k * (2 - k); s = 1 - 0.65 * e; far = e; foot = f0 - 6 + (hz + 2 - (f0 - 6)) * e; x = cx - Math.round(Math.max(4, Math.round(16 * s)) / 2); rate = 24; }
       if (dt >= 0.35) { img = sp.up[Math.floor(dt * 10) % 2 ? 1 : 2]; hop = Math.round(Math.abs(Math.sin(dt * 13)) * 2 * s); }
     }
     const size = Math.max(4, Math.round(16 * s));
@@ -4633,7 +4716,7 @@ $('sndBtn').onclick = function () {
     }
     g.globalAlpha = 1;
     rc('rgba(20,70,20,.35)', x + size * 0.2, foot - 1, size * 0.6, 2);
-    g.drawImage(img, Math.round(x), Math.round(foot - size - hop), size, size);
+    g.drawImage(size >= 16 && !far ? img : shrunk(img, size, Math.round(far * 5) / 5), Math.round(x), Math.round(foot - size - hop), size, size);   // 멀어질수록 작아지고 뿌예짐 (픽셀이 깨지지 않게 미리 줄여 둔 그림)
     if (ph === 'sunset') { g.fillStyle = 'rgba(255,150,90,0.2)'; g.fillRect(0, 0, W, H); }          // 노을빛
     else if (ph === 'night') {
       g.fillStyle = 'rgba(22,30,92,0.55)'; g.fillRect(0, 0, W, H);                              // 밤: 어둡고 푸르게
@@ -4666,6 +4749,7 @@ addEventListener('keydown', function (e) {
   const k = e.key.toLowerCase();
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].indexOf(k) >= 0) e.preventDefault();
   keys[k] = true;
+  if (!e.repeat) keyOrder = keyOrder.filter(function (x) { return x !== k; }).concat(k);
   if (e.repeat) return;
   if (state === 'title') { startSeq(); return; }
   if (modalOpen && k === 'enter' && !/^(input|textarea|select)$/i.test(e.target.tagName)) { e.preventDefault(); if ($('bb') && $('bb').classList.contains('show')) bbClose(); else closeModal(); return; }   // PC: 엔터로 창 닫기
@@ -4686,21 +4770,28 @@ function moveJoy(e) {
   if (d > max) { dx *= max / d; dy *= max / d; }
   knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
   joyPush = Math.max(0, Math.min(1, (d - 20) / 16));                        // 20px부터 서서히 빨라져 36px(가장자리)에서 달리기 속도
-  if (d < 12) joyDir = null;
-  else if (Math.abs(dx) > Math.abs(dy)) joyDir = (dx > 0) ? 'right' : 'left';
-  else joyDir = (dy > 0) ? 'down' : 'up';
+  const ax = Math.abs(dx), ay = Math.abs(dy);
+  if (d < (joyDir ? 8 : 12)) { joyDir = null; joySec = null; }
+  else {                                                                    // 대각선 근처에서 방향이 왔다갔다 하지 않게: 지금 방향을 조금 더 유지
+    const hz = joyDir === 'left' || joyDir === 'right', vt = joyDir === 'up' || joyDir === 'down';
+    const h = hz ? ax > ay * 0.75 : vt ? ax > ay * 1.33 : ax > ay;
+    joyDir = h ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    const minor = h ? ay : ax;
+    joySec = minor > 9 ? (h ? (dy > 0 ? 'down' : 'up') : (dx > 0 ? 'right' : 'left')) : null;
+  }
 }
 joy.addEventListener('pointerdown', function (e) { joyR = null; joyId = e.pointerId; joy.setPointerCapture(e.pointerId); moveJoy(e); });
 joy.addEventListener('pointermove', function (e) { if (e.pointerId === joyId) moveJoy(e); });
-function endJoy(e) { if (e.pointerId !== joyId) return; joyId = null; joyR = null; joyDir = null; joyPush = 0; knob.style.transform = ''; }
+function endJoy(e) { if (e.pointerId !== joyId) return; joyId = null; joyR = null; joyDir = null; joySec = null; joyPush = 0; knob.style.transform = ''; }
 joy.addEventListener('pointerup', endJoy);
 joy.addEventListener('pointercancel', endJoy);
 
 $('btnA').addEventListener('pointerdown', function (e) { e.preventDefault(); pressA(); });
-$('btnB').addEventListener('pointerdown', function (e) { e.preventDefault(); bHeld = true; pressB(); });
-['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+$('btnB').addEventListener('pointerdown', function (e) { e.preventDefault(); bHeld = true; try { $('btnB').setPointerCapture(e.pointerId); } catch (x) {} pressB(); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) {   // 손가락이 버튼 밖으로 살짝 밀려나도 달리기가 끊기지 않음
   $('btnB').addEventListener(ev, function () { bHeld = false; });
 });
+addEventListener('pointerup', function () { bHeld = false; });
 $('dialog').addEventListener('click', function () { sfx('a'); advance(); });
 $('prompt').addEventListener('click', pressA);
 $('listBtn').onclick = function () { sfx('a'); openList(); };
@@ -5435,13 +5526,13 @@ function update(dt) {
   if (ph !== lastPhase) { lastPhase = ph; if (state === 'play') updateMusic(); updateClock(); }
   updateHUD();
 }
-let last = performance.now(), dtAvg = 1 / 60;
+let last = performance.now(), dtAvg = 1 / 60, frameN = 0;
 function loop(now) {
   const raw = Math.min(0.05, Math.max(0, (now - last) / 1000));
   last = now;
   dtAvg += (raw - dtAvg) * 0.35;                                           // 프레임 간격이 들쭉날쭉해도 움직임이 고르게
   const dt = raw > 0.04 ? raw : dtAvg;
-  try { update(dt); render(now / 1000); }
+  try { update(dt); if (state !== 'title' && (!modalOpen || (frameN++ & 1) === 0)) render(now / 1000); }   // 시작 화면·창이 열려 있을 땐 뒤 게임 화면 그리기를 줄여 영상·사진이 덜 끊김
   catch (err) { ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; window.showErr('오류: ' + err.message); }
   requestAnimationFrame(loop);
 }
